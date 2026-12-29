@@ -1,0 +1,23 @@
+name: build-exeai-pc
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install pyinstaller
+      - name: Build exe
+        run: pyinstaller --onefile --windowed --name ExeAI_PC exeai_pc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ExeAI_PC
+          path: dist/ExeAI_PC.exe
